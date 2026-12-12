@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, ScrollView, StyleSheet, SafeAreaView, Linking, RefreshControl } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, SafeAreaView, RefreshControl } from 'react-native';
 import {
   ShowCard,
   FilterChip,
@@ -11,6 +11,7 @@ import {
 import { colors, spacing, borderRadius, typography, shadows } from '../theme/colors';
 import { Show } from '../types';
 import { showsService } from '../services/ShowsService';
+import { openExternalUrl } from '../utils/links';
 
 export const ShowsScreen: React.FC = () => {
   const [shows, setShows] = useState<Show[]>([]);
@@ -104,7 +105,7 @@ export const ShowsScreen: React.FC = () => {
 
   const handleTicketPress = (ticketUrl: string) => {
     if (ticketUrl && ticketUrl !== '#') {
-      Linking.openURL(ticketUrl);
+      openExternalUrl(ticketUrl);
     }
   };
 

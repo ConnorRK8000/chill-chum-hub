@@ -1,7 +1,8 @@
 import React from 'react';
-import { View, Image, Text, StyleSheet, TouchableOpacity, Linking } from 'react-native';
+import { View, Image, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { Sponsor } from '../types';
 import { colors, spacing, borderRadius, typography, shadows } from '../theme/colors';
+import { ExternalLink, ExternalLinkButton } from './ExternalLink';
 
 export interface SponsorBannerProps {
   sponsor: Sponsor;
@@ -9,18 +10,10 @@ export interface SponsorBannerProps {
 }
 
 export const SponsorBanner: React.FC<SponsorBannerProps> = ({ sponsor, onPress }) => {
-  const handlePress = () => {
-    if (onPress) {
-      onPress();
-    } else if (sponsor.url) {
-      Linking.openURL(sponsor.url);
-    }
-  };
-
   return (
     <TouchableOpacity
       style={styles.banner}
-      onPress={handlePress}
+      onPress={onPress}
       activeOpacity={0.9}
     >
       <View style={styles.tag}><Text>{sponsor.tagline}</Text></View>
@@ -36,7 +29,14 @@ export const SponsorBanner: React.FC<SponsorBannerProps> = ({ sponsor, onPress }
           <Text style={styles.name}>{sponsor.name}</Text>
           <Text style={styles.description}>{sponsor.description}</Text>
         </View>
-        <Text style={styles.cta}>Learn More →</Text>
+        {sponsor.url && (
+          <ExternalLinkButton
+            url={sponsor.url}
+            title="Learn More →"
+            variant="outline"
+            style={styles.ctaButton}
+          />
+        )}
       </View>
     </TouchableOpacity>
   );
@@ -97,14 +97,7 @@ const styles = StyleSheet.create({
     fontSize: typography.fontSize.sm,
     color: colors.gray600,
   },
-  cta: {
-    fontSize: typography.fontSize.sm,
-    fontWeight: '600',
-    color: colors.primary,
-    paddingHorizontal: spacing.md,
-    paddingVertical: spacing.xs,
-    backgroundColor: 'rgba(255, 107, 0, 0.1)',
-    borderRadius: borderRadius.md,
-    alignSelf: 'flex-end',
+  ctaButton: {
+    marginLeft: 'auto',
   },
 });

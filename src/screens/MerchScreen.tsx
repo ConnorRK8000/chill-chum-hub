@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, ScrollView, StyleSheet, SafeAreaView, Linking, RefreshControl } from 'react-native';
+import { View, Text, ScrollView, StyleSheet, SafeAreaView, RefreshControl } from 'react-native';
 import {
   MerchCard,
   LoadingSpinner,
@@ -10,6 +10,7 @@ import {
 import { colors, spacing, borderRadius, typography, shadows } from '../theme/colors';
 import { MerchItem } from '../types';
 import { merchService, fallbackMerchData } from '../services/MerchService';
+import { openExternalUrl } from '../utils/links';
 
 export const MerchScreen: React.FC = () => {
   const [products, setProducts] = useState<MerchItem[]>([]);
@@ -83,7 +84,7 @@ export const MerchScreen: React.FC = () => {
               <View key={product.id} style={styles.gridItem}>
                 <MerchCard
                   item={product}
-                  onPress={() => product.url && Linking.openURL(product.url)}
+                  onPress={() => product.url && openExternalUrl(product.url)}
                 />
               </View>
             ))

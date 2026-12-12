@@ -1,8 +1,9 @@
 import React from 'react';
-import { View, Text, Image, StyleSheet, TouchableOpacity, ViewStyle, Linking } from 'react-native';
+import { View, Text, Image, StyleSheet, TouchableOpacity, ViewStyle } from 'react-native';
 import { MerchItem } from '../types';
 import { colors, spacing, borderRadius, typography, shadows } from '../theme/colors';
 import { Button } from './Button';
+import { ExternalLinkButton } from './ExternalLink';
 
 export interface MerchCardProps {
   item: MerchItem;
@@ -11,12 +12,6 @@ export interface MerchCardProps {
 }
 
 export const MerchCard: React.FC<MerchCardProps> = ({ item, onPress, style }) => {
-  const handleBuyPress = () => {
-    if (item.url) {
-      Linking.openURL(item.url);
-    }
-  };
-
   return (
     <TouchableOpacity
       style={[styles.card, style]}
@@ -33,12 +28,10 @@ export const MerchCard: React.FC<MerchCardProps> = ({ item, onPress, style }) =>
       <View style={styles.info}>
         <Text style={styles.name} numberOfLines={2}>{item.name}</Text>
         <Text style={styles.price}>${item.price.toFixed(2)}</Text>
-        <Button
+        <ExternalLinkButton
+          url={item.url!}
           title="Buy on PodSwag"
-          onPress={handleBuyPress}
           variant="primary"
-          size="sm"
-          fullWidth
           style={styles.buyButton}
         />
       </View>

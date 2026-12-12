@@ -22,8 +22,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#000000',
     borderTopWidth: 3,
     borderTopColor: '#FF6B00',
-    marginHorizontal: -16,
-    width: 'auto',
+    width: '100%',
+    overflow: 'hidden',
   },
   content: {
     maxWidth: 1200,

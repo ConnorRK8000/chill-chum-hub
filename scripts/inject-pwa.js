@@ -8,6 +8,7 @@ const htmlPath = path.join(dist, 'index.html');
 let html = fs.readFileSync(htmlPath, 'utf8');
 
 const BASE = '/chill-chum-hub';
+const SITE_URL = 'https://connorrk8000.github.io/chill-chum-hub';
 
 const inject = `
   <link rel="manifest" href="${BASE}/manifest.json" />
@@ -17,6 +18,67 @@ const inject = `
   <meta name="apple-mobile-web-app-title" content="Chill Chum Hub" />
   <link rel="stylesheet" href="${BASE}/install-prompt.css" />
   <script src="${BASE}/install-prompt.js" defer></script>
+  <link rel="canonical" href="${SITE_URL}/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="${SITE_URL}/" />
+  <meta property="og:title" content="Chill Chum Hub" />
+  <meta property="og:description" content="Explore Conan O'Brien Needs A Friend episodes, Matt Gourley's cocktail recipes, upcoming shows, and Chum bios. Free, ad-free fan site." />
+  <meta property="og:image" content="${SITE_URL}/icon-512.png" />
+  <meta property="og:site_name" content="Chill Chum Hub" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="${SITE_URL}/" />
+  <meta name="twitter:title" content="Chill Chum Hub" />
+  <meta name="twitter:description" content="Explore Conan O'Brien Needs A Friend episodes, Matt Gourley's cocktail recipes, upcoming shows, and Chum bios. Free, ad-free fan site." />
+  <meta name="twitter:image" content="${SITE_URL}/icon-512.png" />
+  <meta name="theme-color" content="#FF6B00" />
+  <meta name="description" content="Explore Conan O'Brien Needs A Friend episodes, Matt Gourley's cocktail recipes, upcoming shows, and Chum bios. Free, ad-free fan site." />
+  <link rel="manifest" href="${BASE}/manifest.json" />
+  <link rel="apple-touch-icon" href="${BASE}/icon-192.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Chill Chum Hub" />
+  <link rel="stylesheet" href="${BASE}/install-prompt.css" />
+  <script src="${BASE}/install-prompt.js" defer></script>
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Chill Chum Hub",
+    "url": "https://connorrk8000.github.io/chill-chum-hub/",
+    "description": "Explore Conan O'Brien Needs A Friend episodes, Matt Gourley's cocktail recipes, upcoming shows, and Chum bios. Free, ad-free fan site.",
+    "logo": "https://connorrk8000.github.io/chill-chum-hub/icon-512.png",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": {
+        "@type": "EntryPoint",
+        "urlTemplate": "https://connorrk8000.github.io/chill-chum-hub/?q={search_term_string}"
+      },
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Chill Chum Hub",
+    "url": "https://connorrk8000.github.io/chill-chum-hub/",
+    "description": "Explore Conan O'Brien Needs A Friend episodes, Matt Gourley's cocktail recipes, upcoming shows, and Chum bios. Free, ad-free fan site.",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Web",
+    "logo": "https://connorrk8000.github.io/chill-chum-hub/icon-512.png",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Chill Chum Hub",
+      "logo": "https://connorrk8000.github.io/chill-chum-hub/icon-512.png"
+    }
+  }
+  </script>
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', function() {
@@ -85,4 +147,5 @@ if (!html.includes('rel="manifest"')) {
     console.log('Copied', file, 'to dist');
   }
 });
+
 

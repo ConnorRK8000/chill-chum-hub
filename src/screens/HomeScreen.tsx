@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
-import { View, Text, Image, ScrollView, StyleSheet, TouchableOpacity, Linking, SafeAreaView, Platform, RefreshControl } from 'react-native';
+import { View, Text, Image, ScrollView, StyleSheet, TouchableOpacity, SafeAreaView, Platform, RefreshControl } from 'react-native';
 import Svg, { Path, Line, Circle, Rect, Polyline, Text as SvgText } from 'react-native-svg';
 import { VideoService, videoService } from '../services';
-import { Header, SectionHeader, Card, LoadingSpinner, Skeleton, SkeletonCard, 
-Footer } from '../components';
+import { Header, SectionHeader, Card, LoadingSpinner, Skeleton, SkeletonCard, Footer } from '../components';
 import { colors, spacing, borderRadius, typography, shadows } from '../theme/colors';
 import { VideoResponse } from '../types';
+import { openExternalUrl, openDeepLink, openPhoneUrl, openEmailUrl } from '../utils/links';
 
 // Platform icon SVGs - exact size from CSS (30px)
 const YouTubeIcon: React.FC<{ size?: number; color?: string }> = ({ size = 30, color = 'white' }) => (
@@ -108,23 +108,23 @@ export const HomeScreen: React.FC = () => {
 
   const handleWatchOnYouTube = (videoId: string) => {
     const url = VideoService.getDeepLink(videoId);
-    Linking.openURL(url);
+    openDeepLink(url);
   };
 
   const handlePlatformPress = (url: string) => {
-    Linking.openURL(url);
+    openExternalUrl(url);
   };
 
   const handlePhonePress = (phone: string) => {
-    Linking.openURL(`tel:${phone}`);
+    openPhoneUrl(phone);
   };
 
   const handleEmailPress = (email: string) => {
-    Linking.openURL(`mailto:${email}`);
+    openEmailUrl(email);
   };
 
   const handleWebPress = (url: string) => {
-    Linking.openURL(url);
+    openExternalUrl(url);
   };
 
   if (loading) {

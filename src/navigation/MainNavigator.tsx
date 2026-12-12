@@ -12,6 +12,7 @@ import { MerchScreen } from '../screens/MerchScreen';
 import { CommunityScreen } from '../screens/CommunityScreen';
 import { TeamScreen } from '../screens/TeamScreen';
 import { CocktailScreen } from '../screens/CocktailScreen';
+import { GamesScreen } from '../screens/GamesScreen';
 
 const HomeIcon: React.FC = () => (
   <Svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -62,6 +63,12 @@ const CocktailIcon: React.FC = () => (
   </Svg>
 );
 
+const GamesIcon: React.FC = () => (
+  <Svg width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="#D1D5DB" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <Path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+  </Svg>
+);
+
 const tabs: NavTab[] = [
   {
     name: 'home',
@@ -96,6 +103,11 @@ const tabs: NavTab[] = [
     icon: <CocktailIcon />,
   },
   {
+    name: 'games',
+    label: 'Games',
+    icon: <GamesIcon />,
+  },
+  {
     name: 'team',
     label: 'Meet The Chums',
     icon: <PeopleIcon />,
@@ -109,11 +121,12 @@ const screenComponents = {
   merch: MerchScreen,
   community: CommunityScreen,
   cocktails: CocktailScreen,
+  games: GamesScreen,
   team: TeamScreen,
 };
 
 export const MainTabNavigator: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<'home' | 'videos' | 'shows' | 'merch' | 'community' | 'cocktails' | 'team'>('home');
+  const [activeTab, setActiveTab] = useState<'home' | 'videos' | 'shows' | 'merch' | 'community' | 'cocktails' | 'games' | 'team'>('home');
 
   const handleTabPress = (tabName: string) => {
     setActiveTab(tabName as any);

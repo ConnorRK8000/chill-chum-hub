@@ -91,6 +91,26 @@ const mockCocktails = [
       'Garnish with blood orange wheel and gold flake.',
     ],
   },
+  {
+    id: '5',
+    name: "Christmas on the Rocks",
+    image: require('../../assets/images/Christmas on the Rocks.jpeg'),
+    ingredients: [
+      '1.5 oz Bourbon',
+      '1 oz St. George Spiced Pear Liqueur',
+      '0.5 oz Fresh lemon juice',
+      '0.5 oz Real maple syrup',
+      '2 dashes Black walnut bitters',
+      '1 oz Tawny port (for the float)',
+      'Garnish: Frozen cranberries and a fresh rosemary sprig',
+    ],
+    steps: [
+      'Add the bourbon, St. George Spiced Pear Liqueur, fresh lemon juice, real maple syrup, and black walnut bitters to a shaker filled with ice.',
+      'Shake well, then pour over rocks (or strain into a chilled coupe for the neat and up edition).',
+      'Float the tawny port over the top by pouring it slowly over the back of a spoon.',
+      'Garnish with frozen cranberries and rosemary.',
+    ],
+  },
 ];
 
 const CocktailIcon: React.FC = () => (
@@ -125,8 +145,8 @@ const CocktailModal: React.FC<{ cocktail: typeof mockCocktails[0] | null; onClos
   if (!cocktail) return null;
 
   return (
-    <View style={styles.modalOverlay}>
-      <View style={styles.modalContent}>
+    <View style={styles.modalOverlay} onTouchStart={onClose} accessible={false}>
+      <View style={styles.modalContent} onTouchStart={(e) => e.stopPropagation()}>
         <TouchableOpacity style={styles.modalClose} onPress={onClose} accessibilityLabel="Close cocktail details">
           <Text style={styles.closeText}>×</Text>
         </TouchableOpacity>
@@ -169,7 +189,7 @@ export const CocktailScreen: React.FC = () => {
     <CocktailCard cocktail={item} onPress={() => setSelectedCocktail(item)} />
   );
 
-return (
+  return (
     <View style={styles.container}>
       <FlatList
         data={mockCocktails}
@@ -187,6 +207,7 @@ return (
           </>
         }
       />
+      <CocktailModal cocktail={selectedCocktail} onClose={() => setSelectedCocktail(null)} />
     </View>
   );
 };
@@ -196,11 +217,11 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: colors.gray50,
   },
-grid: {
+  grid: {
     paddingHorizontal: spacing.md,
     paddingTop: spacing.md,
     paddingBottom: 0,
-    gap: spacing.xl, // 1.5rem = 24px
+    gap: spacing.xl,
   },
   card: {
     backgroundColor: colors.white,
@@ -212,12 +233,11 @@ grid: {
     borderColor: 'transparent',
   },
   cardWeb: {
-    // Web hover/focus styles handled via activeOpacity and touch states
   },
   imageWrap: {
     width: '100%',
     height: 260,
-    padding: 12, // 0.75rem
+    padding: 12,
     backgroundColor: colors.gray50,
     alignItems: 'center',
     justifyContent: 'center',
@@ -227,20 +247,19 @@ grid: {
     maxHeight: '100%',
     width: undefined,
     height: undefined,
-    // object-fit: contain equivalent - we use resizeMode="contain" on Image
   },
   cardInfo: {
-    paddingVertical: 14, // 0.875rem
-    paddingHorizontal: 16, // 1rem
-    paddingBottom: 16, // 1rem
+    paddingVertical: 14,
+    paddingHorizontal: 16,
+    paddingBottom: 16,
     alignItems: 'center',
   },
   cocktailName: {
-    fontSize: 16, // 1rem
+    fontSize: 16,
     fontWeight: '700',
     color: colors.gray900,
     textAlign: 'center',
-    lineHeight: 22.4, // 1.4 * 16
+    lineHeight: 22.4,
   },
   modalOverlay: {
     position: 'absolute',
@@ -250,26 +269,25 @@ grid: {
     bottom: 0,
     backgroundColor: 'rgba(0,0,0,0.85)',
     justifyContent: 'center',
+    alignItems: 'center',
     padding: spacing.md,
     zIndex: 1000,
   },
-modalContent: {
-    backgroundColor: colors.black,
+  modalContent: {
+    backgroundColor: colors.white,
     borderWidth: 2,
     borderColor: colors.primary,
     borderRadius: 16,
+    padding: 20,
     maxHeight: '90%',
     width: '100%',
     maxWidth: 720,
-    alignSelf: 'center',
-    padding: 20, // 1.25rem
   },
   modalScroll: {
     flex: 1,
-    maxHeight: '100%',
   },
   modalBody: {
-    gap: 16, // 1rem
+    gap: 16,
     paddingBottom: spacing.md,
   },
   modalClose: {
@@ -290,38 +308,34 @@ modalContent: {
   },
   modalInfo: {},
   modalTitle: {
-    fontSize: 24, // 1.5rem
+    fontSize: 24,
     fontWeight: '700',
     color: colors.primary,
-    marginBottom: 8, // 0.5rem
+    marginBottom: 8,
     textAlign: 'center',
   },
-  modalDetails: {
-    // color and lineHeight moved to Text children
-  },
+  modalDetails: {},
   section: {
-    marginBottom: 20, // matches h3 margin-bottom
+    marginBottom: 20,
   },
   sectionTitle: {
-    fontSize: 16, // 1rem
+    fontSize: 16,
     fontWeight: '700',
     color: colors.primary,
-    marginBottom: 6, // 0.375rem
-    marginTop: 12, // 0.75rem
+    marginBottom: 6,
+    marginTop: 12,
   },
   listContainer: {
-    marginBottom: 8, // 0.5rem
-    marginLeft: 20, // 1.25rem
+    marginBottom: 8,
+    marginLeft: 20,
   },
   listItem: {
-    marginBottom: 6, // 0.375rem
-    fontSize: 14, // ~1rem base
+    marginBottom: 6,
+    fontSize: 14,
     color: colors.primary,
-    lineHeight: 22.4, // 1.6 * 14
+    lineHeight: 22.4,
   },
-  stepItem: {
-    // numbered steps
-  },
+  stepItem: {},
   attribution: {
     fontSize: 10,
     color: colors.gray500,
